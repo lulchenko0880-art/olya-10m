@@ -50,6 +50,18 @@ button.ghost{background:transparent;color:inherit;border:2px solid currentColor}
 .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
 .stamp{font-family:Unbounded,sans-serif;font-weight:800;color:var(--roe);font-size:clamp(28px,4vw,44px);transform:rotate(-6deg);border:5px solid var(--roe);border-radius:16px;padding:16px 20px;text-align:center;justify-self:center}
 
+/* KATERINA */
+.kat{position:relative;display:inline-block;font-weight:800;color:var(--pink);border-bottom:2px dashed currentColor;cursor:pointer;outline:none}
+.hero .kat,.finale .kat{color:#fff}
+.kat::before{content:"♛";position:absolute;left:50%;top:-1.15em;font-size:1.2em;line-height:1;color:#f3c63c;text-shadow:0 2px 0 #9d7640;transform:translate(-50%,-14px) rotate(-20deg);opacity:0;transition:.35s cubic-bezier(.3,1.7,.5,1);pointer-events:none}
+.kat::after{content:"Екатерина всё равно во всём лучше и вообще самая классная!";position:absolute;left:50%;top:calc(100% + 12px);transform:translateX(-50%) scale(.2);transform-origin:50% 0;opacity:0;width:max-content;max-width:min(240px,80vw);white-space:normal;background:linear-gradient(135deg,#ff2e7e,#8a2be2);color:#fff;font:800 14px/1.3 Manrope,sans-serif;padding:10px 14px;border-radius:14px;box-shadow:0 10px 24px rgba(0,0,0,.3);pointer-events:none;transition:.4s cubic-bezier(.3,1.7,.5,1);z-index:30;text-align:center;text-shadow:none}
+.kat:hover::before,.kat.on::before,.kat:focus-visible::before{opacity:1;transform:translate(-50%,0) rotate(-8deg)}
+.kat:hover::after,.kat.on::after,.kat:focus-visible::after{opacity:1;transform:translateX(-50%) scale(1)}
+.kat:hover,.kat.on,.kat:focus-visible{animation:katwig .45s ease-in-out infinite alternate;z-index:30}
+@keyframes katwig{from{transform:rotate(-4deg) scale(1.06)}to{transform:rotate(4deg) scale(1.14)}}
+.spark{position:fixed;pointer-events:none;z-index:50;font-size:18px;color:#f3c63c;animation:spark .9s ease-out forwards}
+@keyframes spark{to{transform:translate(var(--dx),var(--dy)) rotate(200deg) scale(.3);opacity:0}}
+@media(prefers-reduced-motion:reduce){.kat:hover,.kat.on{animation:none}.spark{display:none}}
 /* DAY */
 .day{list-style:none;margin:24px 0 0;padding:0;max-width:760px}
 .day li{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:16px;padding:12px 0;border-bottom:1px solid var(--line);font-size:17px}
@@ -129,7 +141,7 @@ footer{text-align:center;padding:26px 16px;font-size:13px;color:var(--mute)}
       <div class="row"><span>Мивина (основной источник энергии)</span><b>2 пачки/день</b></div>
       <div class="row"><span>«Хочу на море»</span><b>5 раз/день</b></div>
       <div class="row"><span>Заказы на Temu («там же копейки»)</span><b>3+ в неделю</b></div>
-      <div class="note">Хранить в Малом опте. Конкурентам не показывать. Срок годности: бессрочно. Возможна зависимость у клиентов. Качество подтверждено Екатериной, Максимом и Оксаной.</div>
+      <div class="note">Хранить в Малом опте. Конкурентам не показывать. Срок годности: бессрочно. Возможна зависимость у клиентов. Качество подтверждено <span class="kat" tabindex="0">Екатериной</span>, Максимом и Оксаной.</div>
     </div>
   </div>
   <div class="stamp">10 000 000 ₴<br>ГОСТ «Умница»</div>
@@ -218,7 +230,7 @@ footer{text-align:center;padding:26px 16px;font-size:13px;color:var(--mute)}
     <p>Пусть ящики с икрой летят,<br>Клиенты звонят без конца,<br>А Оля пусть берёт всё новые высоты:<br>Умница, красавица и молодца!</p>
   </div>
   <div class="letter">
-    Оля, спасибо тебе за эти 10 миллионов, за характер и за то, как ты держишь Малый опт. С тобой спокойно за любой план. Ты настоящая умница, молодец и красавица, и я рад, что ты в нашей команде. Да, море будет, мы помним, ты говорила. Раз сто. Мивину возьмёшь с собой, а Екатерина, Максим и Оксана подержат Малый опт, пока ты загораешь. И да, с премии можешь смело закупиться на Temu, мы не осуждаем. Дальше только больше!
+    Оля, спасибо тебе за эти 10 миллионов, за характер и за то, как ты держишь Малый опт. С тобой спокойно за любой план. Ты настоящая умница, молодец и красавица, и я рад, что ты в нашей команде. Да, море будет, мы помним, ты говорила. Раз сто. Мивину возьмёшь с собой, а <span class="kat" tabindex="0">Екатерина</span>, Максим и Оксана подержат Малый опт, пока ты загораешь. И да, с премии можешь смело закупиться на Temu, мы не осуждаем. Дальше только больше!
     <p style="margin:16px 0 0;font-weight:800">Артём, РОП</p>
   </div>
 </div>
@@ -247,15 +259,19 @@ if(!reduce)rainLoop();
 
 /* счётчик */
 const cnt=document.getElementById('cnt'),ms=document.getElementById('ms');
-const steps=[[0,'Считаем деньги Малого опта…'],[1e6,'1 000 000 — Оля разогрелась и заварила первую Мивину'],[2e6,'2 000 000 — в офис приехала посылка с Temu. Не икра. Оля: «Это моё!»'],[3e6,'3 000 000 — Максим и Оксана начали конспектировать её звонки'],[5e6,'5 000 000 — Екатерина перестала удивляться и просто кивает'],[7.5e6,'7 500 000 — Оля: «Всё, я устала, хочу на море»'],[1e7,'10 000 000 с 1 марта! Море заслужено. Мивину берём с собой']];
+const steps=[[0,'Считаем деньги Малого опта…'],[1e6,'1 000 000 — Оля разогрелась и заварила первую Мивину'],[2e6,'2 000 000 — в офис приехала посылка с Temu. Не икра. Оля: «Это моё!»'],[3e6,'3 000 000 — Максим и Оксана начали конспектировать её звонки'],[5e6,'5 000 000 — <span class="kat" tabindex="0">Екатерина</span> перестала удивляться и просто кивает'],[7.5e6,'7 500 000 — Оля: «Всё, я устала, хочу на море»'],[1e7,'10 000 000 с 1 марта! Море заслужено. Мивину берём с собой']];
 function count(){const T=reduce?1:5200,t0=performance.now();
  (function f(t){const k=Math.min(1,(t-t0)/T),e=1-Math.pow(1-k,3),v=1e7*e;cnt.textContent=fmt(v);
-  let m=steps[0][1];for(const s of steps)if(v>=s[0])m=s[1];ms.textContent=m;
+  let m=steps[0][1];for(const s of steps)if(v>=s[0])m=s[1];ms.innerHTML=m;
   if(k<1)requestAnimationFrame(f);else burst=120})(t0)}
 const hero=document.querySelector('.hero');
 const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){count();io.disconnect()}});io.observe(hero);
 document.getElementById('again').onclick=count;
 
+/* Екатерина: блеск и подсказка */
+const sparks=el=>{const b=el.getBoundingClientRect();for(let i=0;i<10;i++){const s=document.createElement('span');s.className='spark';s.textContent=i%3?'✦':'♥';s.style.left=(b.left+b.width/2)+'px';s.style.top=(b.top+b.height/2)+'px';const a=Math.random()*6.28,d=40+Math.random()*50;s.style.setProperty('--dx',Math.cos(a)*d+'px');s.style.setProperty('--dy',Math.sin(a)*d+'px');document.body.appendChild(s);setTimeout(()=>s.remove(),950)}};
+document.addEventListener('mouseover',e=>{const k=e.target.closest&&e.target.closest('.kat');if(k&&!k.contains(e.relatedTarget))sparks(k)});
+document.addEventListener('click',e=>{const k=e.target.closest&&e.target.closest('.kat');document.querySelectorAll('.kat.on').forEach(x=>{if(x!==k)x.classList.remove('on')});if(k){k.classList.toggle('on');sparks(k)}});
 /* галерея */
 const gal=document.getElementById('gal');
 const go=d=>gal.scrollBy({left:d*(gal.firstElementChild.offsetWidth+18),behavior:'smooth'});
@@ -296,7 +312,7 @@ function loop(t){if(!run)return;const dt=Math.min(.05,(t-last)/1000);last=t;left
  if(left<=0)return end();requestAnimationFrame(loop)}
 function start(){items=[];pops=[];score=0;left=30;spawn=0;run=true;over.style.display='none';last=performance.now();requestAnimationFrame(loop)}
 function end(){run=false;over.style.display='grid';
- if(score>=1e7){oh.textContent='Норматив Оли выполнен!';op.textContent='Ты собрал '+fmt(score)+'. Почти как Оля! Теперь можно и на море. Екатерина отпускает.'}
+ if(score>=1e7){oh.textContent='Норматив Оли выполнен!';op.innerHTML='Ты собрал '+fmt(score)+'. Почти как Оля! Теперь можно и на море. <span class="kat" tabindex="0">Екатерина</span> отпускает.'}
  else if(score>=5e6){oh.textContent=fmt(score)+'. Неплохо!';op.textContent='Но до Оли далеко. Она бы уже оформила ещё два сета и заварила Мивину. Максим с Оксаной так и до сих пор не поняли, как.'}
  else{oh.textContent=fmt(score)+'… Хм.';op.textContent='Похоже, «я подумаю» победило. Съешь Мивину для энергии, сходи к Оле на стажировку и попробуй снова.'}
  document.getElementById('start').textContent='Ещё смену'}
